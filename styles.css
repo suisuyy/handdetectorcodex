@@ -214,73 +214,64 @@ body {
   z-index: 10;
 }
 
-.statusbar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+.postureIndicator {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 30;
-  background: linear-gradient(
-    to top,
-    rgba(11, 15, 23, 0.85),
-    rgba(11, 15, 23, 0.2),
-    rgba(11, 15, 23, 0)
-  );
-  backdrop-filter: blur(10px);
-}
-
-.handStatus {
-  background: var(--panel);
-  border: 1px solid var(--stroke);
-  border-radius: var(--radius);
+  left: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 35;
+  display: grid;
+  gap: 6px;
   padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  background: var(--panel);
   backdrop-filter: blur(10px);
-  min-height: 86px;
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.45);
 }
 
-.handHeader {
+.postureRow {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 8px;
 }
 
-.handHeader__title {
+.postureRow__side {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.3);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.postureRow__icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  opacity: 0.95;
+}
+
+.postureRow__textWrap {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.postureRow__text {
   font-weight: 650;
   letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 
-.handHeader__meta {
+.postureRow__meta {
   font-family: var(--mono);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.chip {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  padding: 5px 8px;
-  font-size: 12px;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.04);
-  user-select: none;
-}
-
-.chip--active {
-  color: rgba(0, 0, 0, 0.92);
-  border-color: rgba(110, 231, 255, 0.6);
-  background: linear-gradient(135deg, rgba(110, 231, 255, 0.92), rgba(52, 211, 153, 0.88));
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
 }
 
 .toastHost {
@@ -331,9 +322,6 @@ body {
 }
 
 @media (max-width: 760px) {
-  .statusbar {
-    grid-template-columns: 1fr;
-  }
   .topbar {
     padding: calc(10px + env(safe-area-inset-top)) 10px 10px;
   }

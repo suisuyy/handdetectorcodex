@@ -35,6 +35,7 @@ def main() -> int:
 
     copy_tree(root / "app", out_dir / "app")
     copy_tree(root / "assets", out_dir / "assets")
+    copy_tree(root / "svgdraw", out_dir / "svgdraw")
 
     print(str(out_dir))
     return 0
@@ -42,4 +43,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -1,4 +1,4 @@
-const CACHE_NAME = "handdetectorcodex-cache-v1";
+const CACHE_NAME = "handdetectorcodex-cache-v3";
 
 const CORE_ASSETS = [
   "./",
@@ -10,16 +10,26 @@ const CORE_ASSETS = [
   "./app/ui/dropdown.js",
   "./app/ui/toast.js",
   "./app/ui/fps.js",
-  "./app/ui/overlay.js",
+  "./app/ui/posture-indicator.js",
   "./app/gesture/recognizer.js",
   "./app/gesture/labels.js",
   "./app/gesture/ok.js",
   "./app/gesture/grasp.js",
   "./app/gesture/draw.js",
+  "./svgdraw/postures/open.svg",
+  "./svgdraw/postures/fist.svg",
+  "./svgdraw/postures/victory.svg",
+  "./svgdraw/postures/thumbsUp.svg",
+  "./svgdraw/postures/thumbsDown.svg",
+  "./svgdraw/postures/pointingUp.svg",
+  "./svgdraw/postures/iLoveYou.svg",
+  "./svgdraw/postures/ok.svg",
+  "./svgdraw/postures/grasp.svg",
+  "./svgdraw/postures/unknown.svg",
   "./assets/gesture_recognizer.task",
 ];
 
-const CACHEABLE_EXT = /\.(?:js|mjs|css|html|wasm|task)$/i;
+const CACHEABLE_EXT = /\.(?:js|mjs|css|html|wasm|task|svg)$/i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

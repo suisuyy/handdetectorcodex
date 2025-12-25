@@ -5,9 +5,13 @@ read # overview to understand the project,ensure # common_mistakes not happen, f
 
  # new task
   (add new tasks here, only human can edit new task, if you are AI, dont edit anything hereread whole file before implmentation)
-1. can we support grasp , detect if the hand grasp
+now simplify the posture indicator, first draw different posture icon in svgs, put them in svgdraw folder, then use each svg to indicat different posture at bottom right, also show the name of posture in text , remove the huge posture indicate overlay at bottom 
 
- # post task (do not edit here, only human can edit)
+
+# post task (do not edit here, only human can edit)
+
+# review 
+review what you have done just now, and if you think there are some improvment to improve the app function and cleaness or follow the princinple better, you can improve now
 
 ## build
 try to build the project and fix compile error if any, use temp folder as build output place like /tmp/prj_name, show the folder path after finish the task
@@ -34,7 +38,7 @@ make sure UI easy to use on mobile, use some modern sytle like tabs, dropdown me
  overview for your project, make AI undstand whole project better and implement new tasks better(keep this line when modify # overview)
 
 ## Status
-- Webapp implemented: full-screen camera background with overlay UI, auto-start camera (falls back to Menu if permission blocked), big FPS (toggle in Menu), per-hand wrist position (x/y %) shown, per-hand grasp detection (Grasp chip + meta), optional landmark drawing, service worker offline caching, error toast with copyable code.
+- Webapp implemented: full-screen camera background with overlay UI, auto-start camera (falls back to Menu if permission blocked), big FPS (toggle in Menu), compact bottom-left posture badge (L/R) with SVG icons + label + wrist coordinates, optional landmark drawing, service worker offline caching, error toast with copyable code.
 
 ## Run
 - Dev server: `python3 -m http.server 5173` then open `http://localhost:5173`
@@ -60,8 +64,10 @@ handdetectorcodex/
     ui/
       dropdown.js             # Menu dropdown behavior
       fps.js                  # FPS meter + visibility toggle
-      overlay.js              # Hand status UI renderer (gesture + position)
+      posture-indicator.js    # Bottom-right posture badge renderer (L/R + icon + label)
       toast.js                # Bottom error toast w/ copyable code (10s)
+  svgdraw/
+    postures/*.svg            # Posture icons used by the UI
   assets/
     gesture_recognizer.task   # Gesture model (cached by SW)
   scripts/

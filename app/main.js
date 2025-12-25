@@ -7,7 +7,7 @@ import { detectGrasp } from "./gesture/grasp.js";
 import { attachDropdownMenu } from "./ui/dropdown.js";
 import { createToastManager } from "./ui/toast.js";
 import { FpsMeter } from "./ui/fps.js";
-import { createStatusOverlay } from "./ui/overlay.js";
+import { createPostureIndicator } from "./ui/posture-indicator.js";
 import { registerServiceWorker } from "./sw-register.js";
 
 const el = {
@@ -16,8 +16,7 @@ const el = {
   loading: document.getElementById("loading"),
   fps: document.getElementById("fps"),
   toastHost: document.getElementById("toastHost"),
-  leftStatus: document.getElementById("leftStatus"),
-  rightStatus: document.getElementById("rightStatus"),
+  postureIndicator: document.getElementById("postureIndicator"),
   menuButton: document.getElementById("menuButton"),
   menuPanel: document.getElementById("menuPanel"),
   startStopButton: document.getElementById("startStopButton"),
@@ -31,7 +30,7 @@ const toast = createToastManager(el.toastHost);
 registerServiceWorker({ toast });
 
 const fps = new FpsMeter(el.fps);
-const overlay = createStatusOverlay({ leftEl: el.leftStatus, rightEl: el.rightStatus });
+const postureIndicator = createPostureIndicator(el.postureIndicator);
 
 const menu = attachDropdownMenu({ button: el.menuButton, panel: el.menuPanel });
 
@@ -127,7 +126,7 @@ function resetToIdle(message = "Ready · Open Menu → Start camera") {
   rafId = 0;
   stopCamera(el.video);
   clearCanvas(el.canvas);
-  overlay.update({ left: emptyHand(), right: emptyHand() });
+  postureIndicator.update({ left: emptyHand(), right: emptyHand() });
   fps.setText("");
   setLoading(message, true);
 }
@@ -183,7 +182,7 @@ function stop() {
   rafId = 0;
   stopCamera(el.video);
   clearCanvas(el.canvas);
-  overlay.update({ left: emptyHand(), right: emptyHand() });
+  postureIndicator.update({ left: emptyHand(), right: emptyHand() });
   fps.setText("");
   setLoading("Stopped", true);
   window.setTimeout(() => setLoading("", false), 500);
@@ -209,7 +208,7 @@ function loop() {
     const results = recognizer.recognizeForVideo(el.video, now);
     const shouldMirror = getShouldMirror();
     const handState = parseResults(results, { shouldMirror });
-    overlay.update(handState);
+    postureIndicator.update(handState);
 
     if (showLandmarks) drawHands(el.canvas, results?.landmarks, { video: el.video });
     else clearCanvas(el.canvas);
