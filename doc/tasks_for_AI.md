@@ -40,13 +40,7 @@ The player picks up generic "P" items to cycle through 3 weapon modes. The weapo
 *   Key: 'X'.
 *   Effect: A massive circular explosion that clears all enemy bullets and damages enemies. Make the explosion look like a cute expanding yellow/orange sun.
 
-### 3. TECHNICAL REQUIREMENTS
-*   **Engine:** Use a pure JavaScript class-based structure (Game, Entity, Player, Enemy, Bullet).
-*   **Rendering:** Use `canvas.drawImage` using the SVG strings converted to Blobs/Image objects for performance.
-*   **Math:** Handle the "Purple Plasma" lock-on math carefully. Calculate the distance to the nearest enemy, and if locked, draw a curve from Player(x,y) to Enemy(x,y) with a control point that creates a "bend" effect.
 
-### 4. DELIVERABLE
-Provide one single HTML file containing the CSS, the JavaScript game engine, and the SVG asset generation strings. The game should be playable immediately upon opening the file.
 
 
 # post task (do not edit here, only human can edit)
