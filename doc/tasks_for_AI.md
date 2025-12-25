@@ -4,13 +4,54 @@ this is tasks doc for AI agent, instead input prompts direct, put the plan here 
 read # overview to understand the project,ensure # common_mistakes not happen, follow the # princple  ,complete # new tasks, then do # post task too
 
  # new task
-  (add new tasks here, only human can edit new task, if you are AI, dont edit anything hereread whole file before implmentation)
-now simplify the posture indicator, first draw different posture icon in svgs, put them in svgdraw folder, then use each svg to indicat different posture at bottom right, also show the name of posture in text , remove the huge posture indicate overlay at bottom 
+(add new tasks here, only human can edit new task, if you are AI, dont edit anything hereread whole file before implmentation)
+
+
+based on current project function,make the game can controll by user's hand, user can move thier right hand to move main character, use posture to do some special control;
+
+
+
+Act as a Senior Game Developer and Vector Artist. I want you to code a complete,HTML5/JavaScript game that is a "Kawaii" clone of the arcade classic 'Raiden 2',there are 10 stages, you need design these different stages, also there are easy and hard mode user can choose, easy is default
+
+### 1. VISUAL STYLE (THE SVG ASSETS)
+Do not use external images. Instead, create a JavaScript object called `sprites` containing raw SVG XML strings. You must generate these SVGs based on the following "Kawaii/Cute" aesthetic:
+*   **Style:** "Chibi" mechanical design. Thick rounded edges, clean vector looks, no noise/grit.
+*   **Palette:** Pastel Pop. Use colors like Hot Pink, Cyan, Lime Green, and Soft White.
+*   **The Player Ship:** A cute, stubby, futuristic fighter jet. It should look like a high-tech toy. White body with red and blue accents. Large glass cockpit (very round).
+*   **Enemies:** Cute round tanks and floating drones.
+*   **Background:** A scrolling clean grid or clouds (keep it simple to not distract).
+
+### 2. GAMEPLAY MECHANICS (RAIDEN 2 CLONE)
+Implement the core feel of Raiden 2 with these specific mechanics:
+
+**A. Movement:**
+*   Fast, responsive 8-way movement (Arrow keys).
+*   Auto-fire is ON (Spacebar).
+
+**B. The Weapon System (CRITICAL):**
+The player picks up generic "P" items to cycle through 3 weapon modes. The weapon changes color/behavior based on the current mode:
+1.  **Red Mode (Vulcan):** Fires red bullets in a wide fan spread. Leveling up increases the number of bullets and the width of the fan.
+2.  **Blue Mode (Laser):** Fires a thick, straight blue laser beam. It does not spread but deals high damage to anything in front.
+3.  **Purple Mode (Bend Plasma):** *This is the most important mechanic.* Fires a purple flexible beam.
+    *   *Logic:* If an enemy is within range, the beam "locks on" to them.
+    *   *Visuals:* Draw this using Quadratic Bézier curves in the Canvas API. The beam should look like a flexible "noodle" connecting the ship to the enemy, bending as the ship moves.
+
+**C. The Bomb (Special):**
+*   Key: 'X'.
+*   Effect: A massive circular explosion that clears all enemy bullets and damages enemies. Make the explosion look like a cute expanding yellow/orange sun.
+
+### 3. TECHNICAL REQUIREMENTS
+*   **Engine:** Use a pure JavaScript class-based structure (Game, Entity, Player, Enemy, Bullet).
+*   **Rendering:** Use `canvas.drawImage` using the SVG strings converted to Blobs/Image objects for performance.
+*   **Math:** Handle the "Purple Plasma" lock-on math carefully. Calculate the distance to the nearest enemy, and if locked, draw a curve from Player(x,y) to Enemy(x,y) with a control point that creates a "bend" effect.
+
+### 4. DELIVERABLE
+Provide one single HTML file containing the CSS, the JavaScript game engine, and the SVG asset generation strings. The game should be playable immediately upon opening the file.
 
 
 # post task (do not edit here, only human can edit)
 
-# review 
+## review 
 review what you have done just now, and if you think there are some improvment to improve the app function and cleaness or follow the princinple better, you can improve now
 
 ## build
@@ -39,16 +80,19 @@ make sure UI easy to use on mobile, use some modern sytle like tabs, dropdown me
 
 ## Status
 - Webapp implemented: full-screen camera background with overlay UI, auto-start camera (falls back to Menu if permission blocked), big FPS (toggle in Menu), compact bottom-left posture badge (L/R) with SVG icons + label + wrist coordinates, optional landmark drawing, service worker offline caching, error toast with copyable code.
+- Kawaii Raiden 2-style shooter implemented: `kawaii-raiden.html` (right-hand wrist steers ship; OK = weapon cycle/power-up; Grasp = bomb; keyboard fallback).
 
 ## Run
 - Dev server: `python3 -m http.server 5173` then open `http://localhost:5173`
 - Start camera: auto-starts on load (if blocked, open `Menu` → `Start camera`)
+- Game: open `http://localhost:5173/kawaii-raiden.html` (camera enables hand control; works without camera via keyboard).
 - Build/package to temp: `python3 scripts/build.py --out /tmp/handdetectorcodex` (prints output folder)
 
 ## Project structure
 ```
 handdetectorcodex/
   index.html                  # App shell (video, overlays)
+  kawaii-raiden.html          # Single-file Kawaii Raiden shooter (hand + keyboard control)
   styles.css                  # Minimal responsive UI
   sw.js                       # Service worker (offline cache + refresh after 10s)
   app/
