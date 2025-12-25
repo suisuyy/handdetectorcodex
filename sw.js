@@ -1,0 +1,116 @@
+const CACHE_NAME = "handdetectorcodex-cache-v1";
+
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app/main.js",
+  "./app/camera.js",
+  "./app/sw-register.js",
+  "./app/ui/dropdown.js",
+  "./app/ui/toast.js",
+  "./app/ui/fps.js",
+  "./app/ui/overlay.js",
+  "./app/gesture/recognizer.js",
+  "./app/gesture/labels.js",
+  "./app/gesture/ok.js",
+  "./app/gesture/draw.js",
+  "./assets/gesture_recognizer.task",
+];
+
+const CACHEABLE_EXT = /\.(?:js|mjs|css|html|wasm|task)$/i;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.addAll(CORE_ASSETS);
+      await self.skipWaiting();
+    })(),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.map((key) => (key === CACHE_NAME ? null : caches.delete(key))),
+      );
+      await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener("message", (event) => {
+  if (!event.data || typeof event.data !== "object") return;
+  if (event.data.type === "refresh-cache") {
+    event.waitUntil(refreshCache());
+  }
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (!req || req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  const isNavigate = req.mode === "navigate";
+  const shouldCache =
+    isNavigate ||
+    req.destination === "script" ||
+    req.destination === "style" ||
+    req.destination === "worker" ||
+    CACHEABLE_EXT.test(url.pathname);
+
+  if (!shouldCache) return;
+
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      if (isNavigate) {
+        const cached = await cache.match("./index.html");
+        try {
+          const fresh = await fetch(req);
+          if (fresh && (fresh.ok || fresh.type === "opaque")) {
+            cache.put("./index.html", fresh.clone());
+          }
+          return fresh;
+        } catch {
+          return cached || new Response("Offline", { status: 503 });
+        }
+      }
+
+      const cached = await cache.match(req, { ignoreSearch: true });
+      const fetchPromise = fetch(req)
+        .then((res) => {
+          if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
+          return res;
+        })
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(fetchPromise);
+        return cached;
+      }
+
+      const fresh = await fetchPromise;
+      return fresh || new Response("Offline", { status: 503 });
+    })(),
+  );
+});
+
+async function refreshCache() {
+  const cache = await caches.open(CACHE_NAME);
+  const requests = await cache.keys();
+
+  await Promise.allSettled(
+    requests.map(async (req) => {
+      try {
+        const res = await fetch(req, { cache: "no-store" });
+        if (res && (res.ok || res.type === "opaque")) await cache.put(req, res);
+      } catch {}
+    }),
+  );
+}
+
