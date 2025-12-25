@@ -11,7 +11,7 @@ based on current project function,make the game can controll by user's hand, use
 
 
 
-Act as a Senior Game Developer and Vector Artist. I want you to code a complete,HTML5/JavaScript game that is a "Kawaii" clone of the arcade classic 'Raiden 2',there are 10 stages, you need design these different stages, also there are easy and hard mode user can choose, easy is default
+Act as a Senior Game Developer and Vector Artist. I want you to code a complete game that is a "Kawaii" clone of the arcade classic 'Raiden 2',there are 10 stages, you need design these different stages, also there are easy and hard mode user can choose, easy is default
 
 ### 1. VISUAL STYLE (THE SVG ASSETS)
 Do not use external images. Instead, create a JavaScript object called `sprites` containing raw SVG XML strings. You must generate these SVGs based on the following "Kawaii/Cute" aesthetic:
