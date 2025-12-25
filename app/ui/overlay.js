@@ -44,22 +44,32 @@ function createHandPanel(container, sideLabel) {
 
   container.replaceChildren(headerEl, chipsEl);
 
-  const update = ({ present, gestureKey, score, ok } = {}) => {
+  const update = ({ present, gestureKey, score, ok, grasp, pos } = {}) => {
     if (!present) {
       metaEl.textContent = "No hand";
       for (const el of chipEls.values()) el.classList.remove("chip--active");
       return;
     }
 
-    const primary = ok ? GestureKey.ok : gestureKey || GestureKey.unknown;
+    const posText = formatPosPercent(pos);
+    const primary = grasp
+      ? GestureKey.grasp
+      : ok
+        ? GestureKey.ok
+        : gestureKey || GestureKey.unknown;
     const label = displayGestureLabel(primary);
     const pct = Number.isFinite(score) ? `${Math.round(score * 100)}%` : "";
-    metaEl.textContent = pct ? `${label} · ${pct}` : label;
+    const base = pct ? `${label} · ${pct}` : label;
+    const metaParts = [base];
+    if (grasp && primary !== GestureKey.grasp) metaParts.push("Grasp");
+    if (posText) metaParts.push(posText);
+    metaEl.textContent = metaParts.join(" · ");
 
     for (const [key, el] of chipEls.entries()) {
       const active =
         (gestureKey && key === gestureKey && gestureKey !== GestureKey.unknown) ||
-        (ok && key === GestureKey.ok);
+        (ok && key === GestureKey.ok) ||
+        (grasp && key === GestureKey.grasp);
       el.classList.toggle("chip--active", active);
     }
   };
@@ -67,3 +77,11 @@ function createHandPanel(container, sideLabel) {
   return { update };
 }
 
+function formatPosPercent(pos) {
+  const x = pos?.x;
+  const y = pos?.y;
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return "";
+  const px = Math.round(x * 100);
+  const py = Math.round(y * 100);
+  return `x${px} y${py}`;
+}

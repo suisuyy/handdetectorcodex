@@ -1,6 +1,7 @@
 export const GestureKey = Object.freeze({
   open: "open",
   fist: "fist",
+  grasp: "grasp",
   victory: "victory",
   thumbsUp: "thumbsUp",
   thumbsDown: "thumbsDown",
@@ -12,6 +13,7 @@ export const GestureKey = Object.freeze({
 
 export const GESTURE_CHIPS = Object.freeze([
   { key: GestureKey.fist, label: "Fist" },
+  { key: GestureKey.grasp, label: "Grasp" },
   { key: GestureKey.open, label: "Open" },
   { key: GestureKey.victory, label: "V" },
   { key: GestureKey.thumbsUp, label: "Thumbs Up" },
@@ -47,4 +49,3 @@ export function displayGestureLabel(key) {
   const chip = GESTURE_CHIPS.find((c) => c.key === key);
   return chip ? chip.label : "Unknown";
 }
-

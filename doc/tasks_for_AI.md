@@ -5,8 +5,7 @@ read # overview to understand the project,ensure # common_mistakes not happen, f
 
  # new task
   (add new tasks here, only human can edit new task, if you are AI, dont edit anything hereread whole file before implmentation)
-1. write a webapp to use camera to detect hand gesture ,support left and right hands, show status overlay at bottom , the status contain commom gustures like fist,open,V sign,Thumbs up,ok sign ...(and other common gusture if supported by the library), show fps at top right of screen
- 2.
+1. can we support grasp , detect if the hand grasp
 
  # post task (do not edit here, only human can edit)
 
@@ -35,11 +34,11 @@ make sure UI easy to use on mobile, use some modern sytle like tabs, dropdown me
  overview for your project, make AI undstand whole project better and implement new tasks better(keep this line when modify # overview)
 
 ## Status
-- Webapp implemented: camera + two-hand gesture detection (MediaPipe GestureRecognizer), FPS overlay, bottom status chips, service worker offline caching, error toast with copyable code.
+- Webapp implemented: full-screen camera background with overlay UI, auto-start camera (falls back to Menu if permission blocked), big FPS (toggle in Menu), per-hand wrist position (x/y %) shown, per-hand grasp detection (Grasp chip + meta), optional landmark drawing, service worker offline caching, error toast with copyable code.
 
 ## Run
 - Dev server: `python3 -m http.server 5173` then open `http://localhost:5173`
-- Start camera: open `Menu` → `Start camera`
+- Start camera: auto-starts on load (if blocked, open `Menu` → `Start camera`)
 - Build/package to temp: `python3 scripts/build.py --out /tmp/handdetectorcodex` (prints output folder)
 
 ## Project structure
@@ -56,11 +55,12 @@ handdetectorcodex/
       recognizer.js           # MediaPipe Tasks Vision GestureRecognizer loader
       labels.js               # Gesture label mapping + chip list
       ok.js                   # Simple OK-sign heuristic (thumb+index)
-      draw.js                 # Optional landmark drawing overlay
+      grasp.js                # Simple grasp heuristic (precision pinch, tolerant thresholds; suppresses strong fist)
+      draw.js                 # Landmark drawing overlay (aligned to cover)
     ui/
       dropdown.js             # Menu dropdown behavior
-      fps.js                  # FPS meter
-      overlay.js              # Bottom status UI renderer
+      fps.js                  # FPS meter + visibility toggle
+      overlay.js              # Hand status UI renderer (gesture + position)
       toast.js                # Bottom error toast w/ copyable code (10s)
   assets/
     gesture_recognizer.task   # Gesture model (cached by SW)
@@ -103,4 +103,3 @@ put common mistakes of platform for your project  here so ai will avoid these bu
  for server :
 
  (comming soon)
-

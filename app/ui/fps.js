@@ -4,6 +4,8 @@ export class FpsMeter {
     this._frames = 0;
     this._lastUpdate = performance.now();
     this._fps = 0;
+    this._visible = true;
+    this._lastText = "";
   }
 
   tick(now = performance.now()) {
@@ -15,12 +17,20 @@ export class FpsMeter {
     this._frames = 0;
     this._lastUpdate = now;
 
-    if (this.el) this.el.textContent = `${this._fps.toFixed(1)} fps`;
+    this._lastText = `${this._fps.toFixed(1)} fps`;
+    if (this.el && this._visible) this.el.textContent = this._lastText;
   }
 
   setText(text) {
+    this._lastText = text || "";
+    if (!this.el || !this._visible) return;
+    this.el.textContent = this._lastText;
+  }
+
+  setVisible(visible) {
+    this._visible = !!visible;
     if (!this.el) return;
-    this.el.textContent = text;
+    this.el.hidden = !this._visible;
+    if (this._visible && this._lastText) this.el.textContent = this._lastText;
   }
 }
-

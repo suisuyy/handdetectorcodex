@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   "./app/gesture/recognizer.js",
   "./app/gesture/labels.js",
   "./app/gesture/ok.js",
+  "./app/gesture/grasp.js",
   "./app/gesture/draw.js",
   "./assets/gesture_recognizer.task",
 ];
@@ -113,4 +114,3 @@ async function refreshCache() {
     }),
   );
 }
-
