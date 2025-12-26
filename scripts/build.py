@@ -30,12 +30,14 @@ def main() -> int:
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    for rel in ["index.html", "styles.css", "sw.js"]:
+    for rel in ["index.html", "kawaii-raiden.html", "styles.css", "sw.js"]:
         copy_tree(root / rel, out_dir / rel)
 
     copy_tree(root / "app", out_dir / "app")
+    copy_tree(root / "game", out_dir / "game")
     copy_tree(root / "assets", out_dir / "assets")
     copy_tree(root / "svgdraw", out_dir / "svgdraw")
+    copy_tree(root / "vendor", out_dir / "vendor")
 
     print(str(out_dir))
     return 0

@@ -1,5 +1,9 @@
 # Updates
 
+- [x] 2025-12-27 07:07 CST codex/gpt5 — Fixed local gesture runtime loading by using a non-trailing-slash WASM base URL (prevents double-slash fetch + cache miss) and bumped SW cache to `v6`.
+- [x] 2025-12-27 06:51 CST codex/gpt5 — Vendored `@mediapipe/tasks-vision@0.10.21` (JS + WASM) into `vendor/` and switched gesture recognizer to prefer local runtime + local model (no CDN required in normal runs); updated SW/build to ship/cache vendor files.
+- [x] 2025-12-27 06:36 CST codex/gpt5 — Improved Kawaii Raiden SVG sprites (more detailed chibi/pastel look) and tuned hand-to-game mapping (2× scale + -30px offset) for easier full-screen ship control.
+- [x] 2025-12-27 06:24 CST codex/gpt5 — Added `kawaii-raiden.html` (10-stage Kawaii Raiden shooter) with right-hand wrist movement + posture controls (Open=Fire, Fist=Bomb, V=Focus, OK=Start/Pause), centered FPS HUD, and updated SW/build for new assets.
 - [x] 2025-12-26 05:27 CST codex/gpt5 — Posture indicator moved to bottom-left and now shows per-hand wrist coordinates (x/y %) under the posture label.
 - [x] 2025-12-26 05:02 CST codex/gpt5 — Posture icons cleaned up (simpler, more readable at small size) and moved to `svgdraw/postures/`; updated UI paths and SW cache version.
 - [x] 2025-12-26 04:55 CST codex/gpt5 — Posture SVGs redesigned to look like hands (more recognizable silhouettes for open/fist/V/thumbs/point/ILY/OK/grasp/unknown).

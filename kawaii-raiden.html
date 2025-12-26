@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0f17" />
+    <title>Kawaii Raiden</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app app--game">
+      <header class="topbar topbar--game">
+        <div class="brand">
+          <div class="brand__title">Kawaii Raiden</div>
+          <div class="brand__sub">Hand + keyboard shooter</div>
+        </div>
+
+        <div id="gameFps" class="fps fps--center" aria-label="fps"></div>
+
+        <div class="topbar__right">
+          <div class="menu">
+            <button
+              id="menuButton"
+              class="btn btn--ghost"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              Menu
+            </button>
+            <div id="menuPanel" class="menu__panel" role="menu" hidden>
+              <a class="menu__item" role="menuitem" href="./index.html">Hand Detector</a>
+              <button id="startButton" class="menu__item" role="menuitem" type="button">
+                Start / Restart
+              </button>
+              <button id="pauseButton" class="menu__item" role="menuitem" type="button">
+                Pause
+              </button>
+              <label class="menu__item menu__toggle" role="menuitem">
+                <input id="hardToggle" type="checkbox" />
+                <span>Hard mode</span>
+              </label>
+              <label class="menu__item menu__toggle" role="menuitem">
+                <input id="handToggle" type="checkbox" checked />
+                <span>Hand control</span>
+              </label>
+              <label class="menu__item menu__toggle" role="menuitem">
+                <input id="cameraToggle" type="checkbox" />
+                <span>Show camera preview</span>
+              </label>
+              <label class="menu__item menu__toggle" role="menuitem">
+                <input id="mirrorToggle" type="checkbox" checked />
+                <span>Mirror selfie</span>
+              </label>
+              <label class="menu__item menu__toggle" role="menuitem">
+                <input id="fpsToggle" type="checkbox" checked />
+                <span>Show FPS</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage gameStage" aria-label="game stage">
+        <canvas id="gameCanvas" class="gameCanvas" aria-label="game canvas"></canvas>
+        <video id="video" class="gameVideo" playsinline muted></video>
+        <div id="loading" class="loading" role="status">Loading…</div>
+      </main>
+
+      <div id="postureBadge" class="postureBadge" aria-label="posture badge"></div>
+
+      <div
+        id="toastHost"
+        class="toastHost"
+        aria-live="polite"
+        aria-relevant="additions"
+      ></div>
+    </div>
+
+    <script type="module" src="./game/main.js"></script>
+  </body>
+</html>
+

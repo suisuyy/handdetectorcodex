@@ -1,8 +1,9 @@
-const CACHE_NAME = "handdetectorcodex-cache-v3";
+const CACHE_NAME = "handdetectorcodex-cache-v6";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./kawaii-raiden.html",
   "./styles.css",
   "./app/main.js",
   "./app/camera.js",
@@ -12,10 +13,27 @@ const CORE_ASSETS = [
   "./app/ui/fps.js",
   "./app/ui/posture-indicator.js",
   "./app/gesture/recognizer.js",
+  "./app/gesture/hand-state.js",
   "./app/gesture/labels.js",
   "./app/gesture/ok.js",
   "./app/gesture/grasp.js",
   "./app/gesture/draw.js",
+  "./vendor/mediapipe/tasks-vision/vision_bundle.mjs",
+  "./vendor/mediapipe/tasks-vision/wasm/vision_wasm_internal.js",
+  "./vendor/mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm",
+  "./vendor/mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.js",
+  "./vendor/mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.wasm",
+  "./game/main.js",
+  "./game/sprites.js",
+  "./game/math.js",
+  "./game/input/keyboard.js",
+  "./game/input/pointer.js",
+  "./game/input/hand-actions.js",
+  "./game/ui/posture-badge.js",
+  "./game/raiden/game.js",
+  "./game/raiden/render.js",
+  "./game/raiden/stages.js",
+  "./game/raiden/weapons.js",
   "./svgdraw/postures/open.svg",
   "./svgdraw/postures/fist.svg",
   "./svgdraw/postures/victory.svg",
@@ -80,15 +98,16 @@ self.addEventListener("fetch", (event) => {
       const cache = await caches.open(CACHE_NAME);
 
       if (isNavigate) {
-        const cached = await cache.match("./index.html");
+        const cached = await cache.match(req, { ignoreSearch: true });
+        const fallback = await cache.match("./index.html");
         try {
           const fresh = await fetch(req);
           if (fresh && (fresh.ok || fresh.type === "opaque")) {
-            cache.put("./index.html", fresh.clone());
+            cache.put(req, fresh.clone());
           }
           return fresh;
         } catch {
-          return cached || new Response("Offline", { status: 503 });
+          return cached || fallback || new Response("Offline", { status: 503 });
         }
       }
 
